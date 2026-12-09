@@ -1,4 +1,5 @@
 {
+    "$schema": "https://getcomposer.org/schema.json",
     "name": "novius/laravel-filament-news",
     "description": "A Laravel Filament package for news and blog posts management",
     "keywords": [
@@ -7,6 +8,7 @@
         "news",
         "articles"
     ],
+    "homepage": "https://github.com/novius/laravel-filament-news",
     "support": {
         "issues": "https://github.com/novius/laravel-filament-news/issues",
         "source": "https://github.com/novius/laravel-filament-news"
@@ -20,8 +22,9 @@
         }
     ],
     "require": {
-        "php": ">=8.2",
+        "php": "^8.2",
         "filament/filament": "^4.0 | ^5.0",
+        "laravel-lang/locales": "^2.10",
         "novius/laravel-filament-action-preview": "^1.0.0",
         "novius/laravel-filament-publishable": "^1.0.0",
         "novius/laravel-filament-slug": "^1.0.0",
@@ -31,10 +34,14 @@
         "spatie/laravel-sluggable": "^3.4 | ^4.0"
     },
     "require-dev": {
-        "larastan/larastan": "^2.0 | ^3.0",
+        "larastan/larastan": "^3.9",
         "laravel-lang/publisher": "^16.6",
-        "laravel/pint": "^1.13",
-        "orchestra/testbench": "^9.0 | ^10.0 | ^11.0"
+        "laravel/pao": "^1.0",
+        "laravel/pint": "^1.29",
+        "orchestra/testbench": "^9.0 | ^10.0 | ^11.0",
+        "pestphp/pest": "^3.8 | ^4.6",
+        "pestphp/pest-plugin-laravel": "^3.2 | ^4.1",
+        "phpstan/extension-installer": "^1.4"
     },
     "autoload": {
         "psr-4": {
@@ -55,10 +62,28 @@
         "laravel": {
             "providers": [
                 "Novius\\LaravelFilamentNews\\LaravelFilamentNewsServiceProvider"
-            ]
+            ],
+            "aliases": {
+                "News": "Novius\\LaravelFilamentNews\\Facades\\News"
+            }
         }
     },
     "scripts": {
+        "post-autoload-dump": [
+            "@clear",
+            "@prepare"
+        ],
+        "prepare": [
+            "@php vendor/bin/testbench package:discover --ansi"
+        ],
+        "build": [
+            "@php vendor/bin/testbench workbench:build --ansi"
+        ],
+        "serve": [
+            "Composer\\Config::disableProcessTimeout",
+            "@build",
+            "@php vendor/bin/testbench serve --ansi"
+        ],
         "lint": [
             "vendor/bin/pint --parallel"
         ],
@@ -68,25 +93,25 @@
         "analyse": [
             "vendor/bin/phpstan analyse --memory-limit 1G"
         ],
-        "post-autoload-dump": [
-            "@clear",
-            "@prepare"
+        "test:unit": [
+            "@php vendor/bin/pest"
         ],
-        "clear": "@php vendor/bin/testbench package:purge-skeleton --ansi",
-        "prepare": "@php vendor/bin/testbench package:discover --ansi",
-        "build": "@php vendor/bin/testbench workbench:build --ansi",
-        "serve": [
-            "Composer\\Config::disableProcessTimeout",
-            "@build",
-            "@php vendor/bin/testbench serve --ansi"
+        "test": [
+            "@lint:check",
+            "@analyse",
+            "@test:unit"
+        ],
+        "clear": [
+            "@php vendor/bin/testbench package:purge-skeleton --ansi"
         ]
     },
     "config": {
         "sort-packages": true,
         "allow-plugins": {
-            "pestphp/pest-plugin": true
+            "pestphp/pest-plugin": true,
+            "phpstan/extension-installer": true
         }
     },
-    "minimum-stability": "dev",
+    "minimum-stability": "stable",
     "prefer-stable": true
 }
