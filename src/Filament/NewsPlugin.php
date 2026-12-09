@@ -4,25 +4,20 @@ namespace Novius\LaravelFilamentNews\Filament;
 
 use Filament\Contracts\Plugin;
 use Filament\Panel;
-use Filament\Resources\Resource;
 use InvalidArgumentException;
 use Novius\LaravelFilamentNews\Facades\News;
 
 class NewsPlugin implements Plugin
 {
+    /**
+     * @throws InvalidArgumentException When a configured resource is not a Filament resource
+     */
     public function __construct()
     {
-        if (! is_subclass_of(News::getPostResource(), Resource::class)) {
-            throw new InvalidArgumentException('The post resource must be a subclass of '.Resource::class);
-        }
-
-        if (! is_subclass_of(News::getCategoryResource(), Resource::class)) {
-            throw new InvalidArgumentException('The post resource must be a subclass of '.Resource::class);
-        }
-
-        if (! is_subclass_of(News::getTagResource(), Resource::class)) {
-            throw new InvalidArgumentException('The post resource must be a subclass of '.Resource::class);
-        }
+        // The service checks the configured resources.
+        News::getPostResource();
+        News::getCategoryResource();
+        News::getTagResource();
     }
 
     public static function make(): static

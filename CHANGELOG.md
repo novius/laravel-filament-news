@@ -14,6 +14,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   still work.
 - `News` facade alias, registered by package discovery.
 
+### Fixed
+
+- The error raised when a configured resource is not a Filament resource names this resource: the category and tag
+  resources were reported as the post resource. The resources are now checked by the service that reads the config.
+
 ## [1.1.0](https://github.com/novius/laravel-filament-news/compare/1.0.2...1.1.0) - 2026-11-03
 
 ### Added
