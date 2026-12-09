@@ -21,6 +21,7 @@ use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\Unique;
 use Novius\LaravelFilamentActionPreview\Filament\Actions\PreviewAction;
@@ -72,7 +73,9 @@ class CategoryResource extends Resource
 
     public static function getNavigationParentItem(): ?string
     {
-        return News::getPostResource()::getNavigationLabel();
+        $label = News::getPostResource()::getNavigationLabel();
+
+        return $label instanceof Htmlable ? $label->toHtml() : $label;
     }
 
     public static function form(Schema $schema): Schema

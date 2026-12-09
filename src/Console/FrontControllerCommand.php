@@ -32,7 +32,7 @@ class FrontControllerCommand extends GeneratorCommand
                 return;
             }
 
-            $routeToAppend = file_get_contents(__DIR__.'/stubs/routes.front.stub');
+            $routeToAppend = $this->files->get(__DIR__.'/stubs/routes.front.stub');
             $routeToAppend = str_replace([
                 '{{frontPostsRouteName}}',
                 '{{frontCategoriesRouteName}}',

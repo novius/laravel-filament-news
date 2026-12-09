@@ -165,17 +165,25 @@ class NewsPost extends Model
                 routeParameterName: $routeParameterName,
                 optionLabel: 'title',
                 optionGroup: trans('laravel-filament-news::crud-post.resource_label'),
-                resolveQuery: function (Builder|NewsPost $query) {
+                resolveQuery: function (Builder $query) {
                     $query->where('locale', app()->currentLocale());
                 },
-                resolveNotPreviewQuery: function (Builder|NewsPost $query) {
-                    $query->published();
-                },
+                resolveNotPreviewQuery: $this->resolveNotPreviewQuery(...),
                 previewTokenField: 'preview_token',
             );
         }
 
         return $this->_linkableConfig;
+    }
+
+    /**
+     * Restricts the query of the linkable resolution, out of a preview, to the published posts.
+     *
+     * @param  Builder<NewsPost>  $query
+     */
+    protected function resolveNotPreviewQuery(Builder $query): void
+    {
+        $query->published();
     }
 
     public function translatableConfig(): TranslatableModelConfig
