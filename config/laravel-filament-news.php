@@ -28,7 +28,9 @@ return [
 
     /*
      * Navigation group in which the news resources are displayed. By default, no group.
-     * Can be a string (a translation key or a label) or an enum.
+     * Can be the key of a group declared by the panel (`->navigationGroups()`), a label or an enum. The value is
+     * passed to Filament as is: for a translated label, declare the group in the panel, under a key, with a
+     * translated label.
      */
     'navigation_group' => null,
 

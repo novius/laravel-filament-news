@@ -16,6 +16,7 @@ focused, idiomatic, and easy for Laravel developers to install, test, and mainta
 ## Package Design
 
 - The resources and models are configurable (`resources.*`, `models.*` of `config/laravel-filament-news.php`) and read through `Services\NewsService`, behind the `News` facade: code must go through `News::get*Resource()` / `News::get*Model()`, never the default classes. The service checks that a configured resource is a Filament resource.
+- `navigation_group` is passed to Filament as is, like in the other Novius Filament packages: the key of a group declared by the panel, a label, or an enum. Never translate it.
 - The package is used by the Novius Filament stack (`novius/novius-stack-filament`): a change of its config keys, publish tags or public API is a breaking change for it.
 
 ## Quick Commands

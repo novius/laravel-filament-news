@@ -24,6 +24,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - The error raised when a configured resource is not a Filament resource names this resource: the category and tag
   resources were reported as the post resource. The resources are now checked by the service that reads the config.
+- The `navigation_group` option is passed to Filament as is, like the navigation group options of the other Novius
+  Filament packages. It was translated with `trans()`: the key of a group declared by the panel no longer matched
+  this group once a translation existed for it, and a key named like a translation file (`news` with a
+  `lang/fr/news.php` file) made `trans()` return an array, so every back-office page failed with a `TypeError`.
+
+### Upgrade
+
+- If `navigation_group` is a translation key, the group is now displayed with the key as its label. Declare the
+  group in the panel instead, under a key, with a translated label (`NavigationGroup::make(fn () => __('…'))`), and
+  set `navigation_group` to this key.
 
 ## [1.1.0](https://github.com/novius/laravel-filament-news/compare/1.0.2...1.1.0) - 2026-11-03
 

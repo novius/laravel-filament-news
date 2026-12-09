@@ -36,9 +36,7 @@ class NewsService
 
     public function getNavigationGroup(): string|UnitEnum|null
     {
-        $group = Arr::get($this->config, 'navigation_group');
-
-        return is_string($group) ? trans($group) : $group;
+        return Arr::get($this->config, 'navigation_group');
     }
 
     /** @return class-string<NewsPost> */
