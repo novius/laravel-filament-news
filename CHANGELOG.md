@@ -14,6 +14,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   still work.
 - `News` facade alias, registered by package discovery.
 
+### Changed
+
+- The archive installed by Composer no longer contains the workbench and the configuration of the development tools.
+- The README states the allowed and tested versions, and no longer asks to publish the assets of an unrelated Nova
+  package.
+
 ### Fixed
 
 - The error raised when a configured resource is not a Filament resource names this resource: the category and tag

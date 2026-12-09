@@ -2,13 +2,13 @@
 
 # Laravel Filament News
 
-[![Novius CI](https://github.com/novius/laravel-filament-news/actions/workflows/main.yml/badge.svg?branch=main)](https://github.com/novius/laravel-filament-news/actions/workflows/main.yml)
+[![Tests](https://github.com/novius/laravel-filament-news/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/novius/laravel-filament-news/actions/workflows/tests.yml)
 [![Packagist Release](https://img.shields.io/packagist/v/novius/laravel-filament-news.svg?maxAge=1800&style=flat-square)](https://packagist.org/packages/novius/laravel-filament-news)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](http://www.gnu.org/licenses/agpl-3.0)
 
 </div>
 
-## Introduction 
+## Introduction
 
 This [Laravel Filament](https://filamentphp.com/) package allows you to manage Post news in your Laravel Filament admin panel.  
 You will be able to create posts, categories and tags.  
@@ -16,9 +16,15 @@ You can attach multiple categories and tags to a post. Categories can be viewed 
 
 ## Requirements
 
-* PHP >= 8.2
-* Laravel Filament >= 4
-* Laravel >= 11.0
+| | Allowed | Tested by the CI |
+|---|---|---|
+| PHP | 8.2 or higher | 8.3, 8.4, 8.5 |
+| Laravel | 11, 12, 13 | 12, 13 |
+| Filament | 4, 5 | 4, 5 |
+
+The CI tests the allowed versions that can still be installed: every Laravel 11 release is affected by a security
+advisory, which Composer refuses to install, and the development tools (Pest 4, Pint) require PHP 8.3. A job also runs
+the tests with the lowest allowed dependencies.
 
 ## Installation
 
@@ -34,7 +40,7 @@ Run migrations with:
 php artisan migrate
 ```
 
-In your `AdminFilamentPanelProvider` add the `PageManagerPlugin` :
+In your `AdminFilamentPanelProvider` add the `NewsPlugin`:
 
 ```php
 use Novius\LaravelFilamentNews\Filament\NewsPlugin;
@@ -59,7 +65,7 @@ class AdminFilamentPanelProvider extends PanelProvider
 You can optionally publish the config file with:
 
 ```bash
-php artisan vendor:publish --provider="Novius\LaravelFilamentNews\LaravelFilamentNewsServiceProvider" --tag="config"
+php artisan vendor:publish --tag="laravel-filament-news-config"
 ```
 
 This will allow you to:  
@@ -137,41 +143,50 @@ You can then customize your routes and your controller.
 
 In views called by the controller use the documentation of [laravel-meta](https://github.com/novius/laravel-meta?tab=readme-ov-file#front) to implement meta tags
 
-## Assets
-
-Next we need to publish the Laravel Nova Translatable package's assets. We do this by running the following command:
-
-```sh
-php artisan vendor:publish --provider="Novius\LaravelNovaTranslatable\LaravelNovaTranslatableServiceProvider" --tag="public"
-```
-
 ## Migrations and lang files
 
 If you want to customize the migrations or lang files, you can publish them with:
 
 ```bash
-php artisan vendor:publish --provider="Novius\LaravelFilamentNews\LaravelFilamentNewsServiceProvider" --tag="migrations"
+php artisan vendor:publish --tag="laravel-filament-news-migrations"
 ```
 
 ```bash
-php artisan vendor:publish --provider="Novius\LaravelFilamentNews\LaravelFilamentNewsServiceProvider" --tag="lang"
+php artisan vendor:publish --tag="laravel-filament-news-lang"
 ```
 
-## Lint
+The `laravel-filament-news` tag publishes the config, the migrations and the lang files at once. The former `config`,
+`migrations` and `lang` tags still work.
 
-Lint your code with Laravel Pint using:
+## Development
 
 ```bash
-composer lint
+composer lint        # fix the code style with Laravel Pint
+composer test        # code style check, static analysis (PHPStan) and tests (Pest)
+composer test:unit   # tests only
+composer serve       # run the workbench application
 ```
 
-## Static analysis
+## Changelog
 
-Analyse your code with PHPStan using:
+Please see [CHANGELOG](CHANGELOG.md) for more information on what has changed recently.
 
-```bash
-composer analyse
-```
+### Publishing a release
+
+Releases and their tags are created by the CI, never by hand:
+
+1. In `CHANGELOG.md`, rename `## [Unreleased](…/compare/x.y.z...HEAD)` to
+   `## [x.y.z](https://github.com/novius/laravel-filament-news/compare/<previous>...x.y.z) - YYYY-MM-DD`, then reopen
+   an empty `## [Unreleased](https://github.com/novius/laravel-filament-news/compare/x.y.z...HEAD)` above it.
+2. Commit and push to `main` (or to a maintenance branch `n.x`). Once all the jobs of the `tests` workflow pass, its
+   `release` job creates the GitHub release `x.y.z` and its tag on the pushed commit, with the `x.y.z` section of
+   `CHANGELOG.md` as release notes. If the tag already exists (push without a version bump), it does nothing.
+
+A version bumped in `CHANGELOG.md` is therefore released as soon as it reaches `main`.
+
+## Contributing
+
+Contributions are welcome! Leave an issue on GitHub, or create a Pull Request.
 
 ## Licence
 
