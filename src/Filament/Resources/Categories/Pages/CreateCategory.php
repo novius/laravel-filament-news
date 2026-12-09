@@ -25,6 +25,7 @@ class CreateCategory extends CreateRecord
 
     /**
      * @param  NewsCategory  $parent
+     * @return array<string, mixed>
      */
     protected function getDataFromTranslate(Model $parent, string $locale): array
     {

@@ -25,6 +25,7 @@ class CreatePost extends CreateRecord
 
     /**
      * @param  NewsPost  $parent
+     * @return array<string, mixed>
      */
     protected function getDataFromTranslate(Model $parent, string $locale): array
     {
