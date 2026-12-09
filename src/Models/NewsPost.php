@@ -170,22 +170,15 @@ class NewsPost extends Model
                 resolveQuery: function (Builder $query) {
                     $query->where('locale', app()->currentLocale());
                 },
-                resolveNotPreviewQuery: $this->resolveNotPreviewQuery(...),
+                // A closure, not a first-class callable: laravel-linkable binds it to the model with Closure::call()
+                resolveNotPreviewQuery: function (Builder $query) {
+                    $query->scopes(['published']);
+                },
                 previewTokenField: 'preview_token',
             );
         }
 
         return $this->_linkableConfig;
-    }
-
-    /**
-     * Restricts the query of the linkable resolution, out of a preview, to the published posts.
-     *
-     * @param  Builder<NewsPost>  $query
-     */
-    protected function resolveNotPreviewQuery(Builder $query): void
-    {
-        $query->published();
     }
 
     public function translatableConfig(): TranslatableModelConfig

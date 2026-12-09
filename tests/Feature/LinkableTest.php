@@ -14,12 +14,12 @@ it('resolves only the published posts out of a preview', function () {
     ]);
 
     $published = NewsPost::factory()->create(['publication_status' => PublicationStatus::published, 'published_at' => now()->subDay()]);
-    NewsPost::factory()->create(['publication_status' => PublicationStatus::draft]);
+    $draft = NewsPost::factory()->create(['publication_status' => PublicationStatus::draft]);
 
-    $query = NewsPost::query();
-    $config = (new NewsPost)->linkableConfig();
-    expect($config?->resolveNotPreviewQuery)->not->toBeNull();
-    ($config->resolveNotPreviewQuery)($query);
+    // Through laravel-linkable, which binds the closures of the config to the model with Closure::call(), on a model
+    // which extends the one of the package, as the projects do
+    $model = new class extends NewsPost {};
 
-    expect($query->pluck('id')->all())->toBe([$published->getKey()]);
+    expect($model->resolveRouteBinding($published->getRouteKey())?->getKey())->toBe($published->getKey())
+        ->and($model->resolveRouteBinding($draft->getRouteKey()))->toBeNull();
 });
