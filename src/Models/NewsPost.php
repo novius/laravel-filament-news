@@ -41,7 +41,7 @@ use Spatie\Sluggable\SlugOptions;
  * @property NewsCategory $categories
  * @property NewsTag $tags
  * @property string $preview_token
- * @property array $extras
+ * @property array<array-key, mixed> $extras
  * @property PublicationStatus $publication_status
  * @property Carbon|null $published_first_at
  * @property Carbon|null $published_at
@@ -83,7 +83,9 @@ use Spatie\Sluggable\SlugOptions;
  */
 class NewsPost extends Model
 {
+    /** @use HasFactory<NewsPostFactory> */
     use HasFactory;
+
     use HasMeta;
     use HasSlug;
     use Linkable {
@@ -181,23 +183,32 @@ class NewsPost extends Model
         return new TranslatableModelConfig(News::locales()->pluck('code')->toArray());
     }
 
+    /**
+     * @return HasOne<static, $this>
+     */
     public function localParent(): HasOne
     {
         return $this->hasOne(static::class, 'id', 'locale_parent_id');
     }
 
+    /**
+     * @return BelongsToMany<NewsCategory, $this>
+     */
     public function categories(): BelongsToMany
     {
         return $this->belongsToMany(News::getCategoryModel(), 'news_post_category', 'news_post_id', 'news_category_id');
     }
 
+    /**
+     * @return BelongsToMany<NewsTag, $this>
+     */
     public function tags(): BelongsToMany
     {
         return $this->belongsToMany(News::getTagModel(), 'news_post_tag', 'news_post_id', 'news_tag_id');
     }
 
     /**
-     * {@inheritdoc}
+     * @return NewsPostFactory
      */
     protected static function newFactory(): Factory
     {

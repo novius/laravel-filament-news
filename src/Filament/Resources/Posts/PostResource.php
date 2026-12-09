@@ -18,6 +18,7 @@ use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Resources\Resource;
+use Filament\Schemas\Components\Component;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Tabs;
 use Filament\Schemas\Components\Tabs\Tab;
@@ -108,6 +109,9 @@ class PostResource extends Resource
             ]);
     }
 
+    /**
+     * @return array<int, Component>
+     */
     protected static function tabMain(): array
     {
         return [
@@ -180,6 +184,9 @@ class PostResource extends Resource
         ];
     }
 
+    /**
+     * @return array<int, Component>
+     */
     protected static function tabContent(): array
     {
         return [

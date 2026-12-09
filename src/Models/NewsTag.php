@@ -45,7 +45,9 @@ use Spatie\Sluggable\SlugOptions;
  */
 class NewsTag extends Model
 {
+    /** @use HasFactory<NewsTagFactory> */
     use HasFactory;
+
     use HasSlug;
     use Linkable {
         Linkable::resolveRouteBinding insteadof HasSlug;
@@ -116,13 +118,16 @@ class NewsTag extends Model
             ->doNotGenerateSlugsOnUpdate();
     }
 
+    /**
+     * @return BelongsToMany<NewsPost, $this>
+     */
     public function posts(): BelongsToMany
     {
         return $this->belongsToMany(News::getPostModel(), 'news_post_tag', 'news_tag_id', 'news_post_id');
     }
 
     /**
-     * {@inheritdoc}
+     * @return NewsTagFactory
      */
     protected static function newFactory(): Factory
     {

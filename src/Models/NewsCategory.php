@@ -29,7 +29,7 @@ use Spatie\Sluggable\SlugOptions;
  * @property string $slug
  * @property string $locale
  * @property int $locale_parent_id
- * @property array $extras
+ * @property array<array-key, mixed> $extras
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  * @property Carbon|null $deleted_at
@@ -63,7 +63,9 @@ use Spatie\Sluggable\SlugOptions;
  */
 class NewsCategory extends Model
 {
+    /** @use HasFactory<NewsCategoryFactory> */
     use HasFactory;
+
     use HasMeta;
     use HasSlug;
     use Linkable {
@@ -145,18 +147,24 @@ class NewsCategory extends Model
         return new TranslatableModelConfig(News::locales()->pluck('code')->toArray());
     }
 
+    /**
+     * @return HasOne<static, $this>
+     */
     public function localParent(): HasOne
     {
         return $this->hasOne(static::class, 'id', 'locale_parent_id');
     }
 
+    /**
+     * @return BelongsToMany<NewsPost, $this>
+     */
     public function posts(): BelongsToMany
     {
         return $this->belongsToMany(News::getPostModel(), 'news_post_category', 'news_category_id', 'news_post_id');
     }
 
     /**
-     * {@inheritdoc}
+     * @return NewsCategoryFactory
      */
     protected static function newFactory(): Factory
     {

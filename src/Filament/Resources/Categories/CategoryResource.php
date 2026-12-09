@@ -13,6 +13,7 @@ use Filament\Actions\ViewAction;
 use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\TextInput;
 use Filament\Resources\Resource;
+use Filament\Schemas\Components\Component;
 use Filament\Schemas\Components\Tabs;
 use Filament\Schemas\Components\Tabs\Tab;
 use Filament\Schemas\Components\Utilities\Get;
@@ -91,6 +92,9 @@ class CategoryResource extends Resource
             ]);
     }
 
+    /**
+     * @return array<int, Component>
+     */
     protected static function tabMain(): array
     {
         return [
