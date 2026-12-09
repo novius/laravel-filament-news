@@ -37,22 +37,25 @@ class LaravelFilamentNewsServiceProvider extends ServiceProvider
         $this->loadMigrationsFrom(__DIR__.'/../database/migrations');
         $this->loadTranslationsFrom(__DIR__.'/../lang', 'laravel-filament-news');
 
+        if (! $this->app->runningInConsole()) {
+            return;
+        }
+
+        // The generic tags (`config`, `lang`, `migrations`) are kept for the applications that already use them.
         $this->publishes([
-            __DIR__.'/../lang' => lang_path('vendor/laravel-filament-news'),
-        ], 'lang');
+            __DIR__.'/../config/laravel-filament-news.php' => config_path('laravel-filament-news.php'),
+        ], ['laravel-filament-news', 'laravel-filament-news-config', 'config']);
+
+        $this->publishes([
+            __DIR__.'/../lang' => $this->app->langPath('vendor/laravel-filament-news'),
+        ], ['laravel-filament-news', 'laravel-filament-news-lang', 'lang']);
 
         $this->publishes([
             __DIR__.'/../database/migrations' => database_path('migrations'),
-        ], 'migrations');
+        ], ['laravel-filament-news', 'laravel-filament-news-migrations', 'migrations']);
 
-        $this->publishes([
-            __DIR__.'/../config/laravel-filament-news.php' => config_path('laravel-filament-news.php'),
-        ], 'config');
-
-        if ($this->app->runningInConsole()) {
-            $this->commands([
-                FrontControllerCommand::class,
-            ]);
-        }
+        $this->commands([
+            FrontControllerCommand::class,
+        ]);
     }
 }

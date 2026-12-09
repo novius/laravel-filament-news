@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased](https://github.com/novius/laravel-filament-news/compare/1.1.0...HEAD)
 
+### Added
+
+- Publish tags prefixed by the package name: `laravel-filament-news` (everything), `laravel-filament-news-config`,
+  `laravel-filament-news-lang` and `laravel-filament-news-migrations`. The `config`, `lang` and `migrations` tags
+  still work.
+- `News` facade alias, registered by package discovery.
+
 ## [1.1.0](https://github.com/novius/laravel-filament-news/compare/1.0.2...1.1.0) - 2026-11-03
 
 ### Added
