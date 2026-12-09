@@ -82,6 +82,7 @@ class NewsTag extends Model
     {
         $route = config('laravel-filament-news.front_routes_name.tag');
         $routeParameterName = config('laravel-filament-news.front_routes_parameters.tag');
+
         if (empty($routeParameterName) && empty($route)) {
             return null;
         }

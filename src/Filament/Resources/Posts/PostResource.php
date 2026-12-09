@@ -131,7 +131,7 @@ class PostResource extends Resource
                     ignoreRecord: true,
                     modifyRuleUsing: function (Unique $rule, Get $get) {
                         return $rule->where('locale', $get('locale'));
-                    }
+                    },
                 ),
 
             Locale::make('locale')
@@ -145,10 +145,11 @@ class PostResource extends Resource
                     'name',
                     function (Builder|NewsCategory $query, Get $get) {
                         $locale = $get('locale');
+
                         if ($locale) {
                             $query->where('locale', $locale);
                         }
-                    }
+                    },
                 ),
 
             Select::make('tags')
@@ -159,10 +160,11 @@ class PostResource extends Resource
                     'name',
                     function (Builder|NewsCategory $query, Get $get) {
                         $locale = $get('locale');
+
                         if ($locale) {
                             $query->where('locale', $locale);
                         }
-                    }
+                    },
                 ),
 
             Section::make(trans('laravel-filament-news::crud-post.panel_publication'))

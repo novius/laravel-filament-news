@@ -152,6 +152,7 @@ class NewsPost extends Model
     {
         $route = config('laravel-filament-news.front_routes_name.post');
         $routeParameterName = config('laravel-filament-news.front_routes_parameters.post');
+
         if (empty($routeParameterName) && empty($route)) {
             return null;
         }
@@ -168,7 +169,7 @@ class NewsPost extends Model
                 resolveNotPreviewQuery: function (Builder|NewsPost $query) {
                     $query->published();
                 },
-                previewTokenField: 'preview_token'
+                previewTokenField: 'preview_token',
             );
         }
 

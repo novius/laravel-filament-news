@@ -60,7 +60,7 @@ class FrontControllerCommand extends GeneratorCommand
             file_put_contents(
                 base_path('routes/web.php'),
                 $routeToAppend,
-                FILE_APPEND
+                FILE_APPEND,
             );
         }
     }

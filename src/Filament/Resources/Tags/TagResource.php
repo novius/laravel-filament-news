@@ -94,7 +94,7 @@ class TagResource extends Resource
                         ignoreRecord: true,
                         modifyRuleUsing: function (Unique $rule, Get $get) {
                             return $rule->where('locale', $get('locale'));
-                        }
+                        },
                     ),
 
                 Locale::make('locale')

@@ -15,9 +15,11 @@ class NewsPlugin implements Plugin
         if (! is_subclass_of(News::getPostResource(), Resource::class)) {
             throw new InvalidArgumentException('The post resource must be a subclass of '.Resource::class);
         }
+
         if (! is_subclass_of(News::getCategoryResource(), Resource::class)) {
             throw new InvalidArgumentException('The post resource must be a subclass of '.Resource::class);
         }
+
         if (! is_subclass_of(News::getTagResource(), Resource::class)) {
             throw new InvalidArgumentException('The post resource must be a subclass of '.Resource::class);
         }
