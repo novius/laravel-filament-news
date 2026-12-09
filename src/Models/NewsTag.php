@@ -67,8 +67,10 @@ class NewsTag extends Model
     protected static function booted(): void
     {
         static::saving(static function ($tag) {
-            if (empty($tag->locale) && News::locales()->count() === 1) {
-                $tag->locale = News::locales()->first()->code;
+            $locales = News::locales();
+
+            if (empty($tag->locale) && $locales->count() === 1) {
+                $tag->locale = $locales->sole()->code;
             }
         });
     }

@@ -85,8 +85,10 @@ class NewsCategory extends Model
     protected static function booted(): void
     {
         static::saving(static function (NewsCategory $category) {
-            if (empty($category->locale) && News::locales()->count() === 1) {
-                $category->locale = News::locales()->first()->code;
+            $locales = News::locales();
+
+            if (empty($category->locale) && $locales->count() === 1) {
+                $category->locale = $locales->sole()->code;
             }
         });
     }

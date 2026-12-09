@@ -110,8 +110,10 @@ class NewsPost extends Model
                 $post->preview_token = Str::random();
             }
 
-            if (empty($post->locale) && News::locales()->count() === 1) {
-                $post->locale = News::locales()->first()->code;
+            $locales = News::locales();
+
+            if (empty($post->locale) && $locales->count() === 1) {
+                $post->locale = $locales->sole()->code;
             }
         });
     }
